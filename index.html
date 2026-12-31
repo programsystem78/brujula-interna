@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Brújula Interna</title>
+  <meta name="description" content="Ejercicios de respiración, calma y meditación guiada para reconectar contigo.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,400&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #edf3f4;
+      --ink: #183149;
+      --muted: #587087;
+      --gold: #edc579;
+      --deep: #10243b;
+      --card: #f8fbfb;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 400 17px/1.7 Manrope, system-ui, sans-serif;
+    }
+    h1, h2, h3 {
+      margin: 0;
+      font-family: Fraunces, Georgia, serif;
+      line-height: 1.05;
+    }
+    h1 { font-size: clamp(3.7rem, 11vw, 8rem); letter-spacing: -0.055em; }
+    h2 { font-size: clamp(2.2rem, 5vw, 4.2rem); letter-spacing: -0.035em; }
+    h3 { font-size: 1.45rem; }
+    p { margin: 0; color: var(--muted); }
+
+    header {
+      min-height: 88vh;
+      display: flex;
+      align-items: flex-end;
+      padding: 9vh 7vw 11vh;
+      color: #fff;
+      background:
+        linear-gradient(180deg, rgba(11, 29, 48, 0.05) 30%, rgba(11, 29, 48, 0.88)),
+        url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1800&q=88") center 58% / cover;
+    }
+    .hero { max-width: 760px; }
+    .hero p {
+      max-width: 34rem;
+      margin-top: 18px;
+      color: #edf4f7;
+      font-size: clamp(1.05rem, 2vw, 1.28rem);
+    }
+
+    section { max-width: 1180px; margin: auto; padding: 92px 28px; }
+    .breath { text-align: center; }
+    .breath > p { max-width: 520px; margin: 12px auto 0; }
+    #orb {
+      width: clamp(180px, 32vw, 280px);
+      aspect-ratio: 1;
+      margin: 44px auto 24px;
+      border-radius: 50%;
+      transform: scale(.58);
+      background: radial-gradient(circle at 50% 48%, #fff8dc 0, var(--gold) 44%, rgba(237, 197, 121, .14) 72%, transparent 73%);
+      filter: drop-shadow(0 18px 30px rgba(27, 62, 82, .14));
+      transition: transform 4s ease-in-out;
+    }
+    #orb.in { transform: scale(1); }
+    #msg { min-height: 45px; font: italic 600 1.55rem/1.2 Fraunces, Georgia, serif; color: var(--ink); }
+    button {
+      appearance: none;
+      border: 0;
+      border-radius: 999px;
+      background: var(--gold);
+      color: var(--deep);
+      padding: 13px 30px;
+      font: 700 1rem Manrope, sans-serif;
+      cursor: pointer;
+    }
+    button:focus-visible, a:focus-visible { outline: 3px solid #55a8c9; outline-offset: 4px; }
+
+    .moods { padding-top: 64px; }
+    .moods-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 36px;
+    }
+    figure {
+      margin: 0;
+      background: var(--card);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    figure img {
+      width: 100%;
+      height: 360px;
+      display: block;
+      object-fit: cover;
+    }
+    figcaption { padding: 24px 26px 28px; }
+    figcaption p { margin-top: 8px; }
+
+    footer {
+      background: var(--deep);
+      color: #edf4f7;
+      text-align: center;
+      padding: 72px 28px;
+    }
+    footer h2 { font-size: clamp(2.2rem, 6vw, 4rem); }
+    footer p { color: #bdd0dc; max-width: 540px; margin: 16px auto 0; }
+    #links { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+    #links a {
+      display: inline-block;
+      text-decoration: none;
+      color: var(--deep);
+      background: var(--gold);
+      border-radius: 999px;
+      padding: 11px 22px;
+      font-weight: 700;
+    }
+
+    @media (max-width: 760px) {
+      header { min-height: 78vh; padding-inline: 24px; }
+      section { padding: 68px 20px; }
+      .moods-grid { grid-template-columns: 1fr; }
+      figure img { height: 300px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      #orb { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="hero">
+      <h1>Brújula Interna</h1>
+      <p>Encuentra tu calma con música, paisajes y momentos para respirar, meditar y descansar.</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="breath" aria-labelledby="breath-title">
+      <h2 id="breath-title">Respira un momento</h2>
+      <p>Sigue la luz: cuatro segundos para inhalar y cuatro para soltar.</p>
+      <div id="orb" aria-hidden="true"></div>
+      <div id="msg" aria-live="polite"></div>
+      <button id="go" type="button">Empezar</button>
+    </section>
+
+    <section class="moods" aria-labelledby="moods-title">
+      <h2 id="moods-title">Elige tu momento</h2>
+      <div class="moods-grid">
+        <figure>
+          <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=900&q=85" alt="Lago tranquilo rodeado de montañas">
+          <figcaption>
+            <h3>Para soltar</h3>
+            <p>Mar en calma y un horizonte despejado.</p>
+          </figcaption>
+        </figure>
+        <figure>
+          <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=900&q=85" alt="Bosque verde con luz entre los árboles">
+          <figcaption>
+            <h3>Para seguir</h3>
+            <p>Un sendero tranquilo para volver a empezar.</p>
+          </figcaption>
+        </figure>
+        <figure>
+          <img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=900&q=85" alt="Paisaje sereno bajo las estrellas">
+          <figcaption>
+            <h3>Para descansar</h3>
+            <p>La noche, el silencio y el espacio para cerrar el día.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <h2>Sígueme</h2>
+    <p>Acompáñame en YouTube y descubre nuevos vídeos para reconectar contigo.</p>
+    <div id="links"></div>
+  </footer>
+
+  <script>
+    const LINKS = {
+      YouTube: "https://www.youtube.com/@BrujulaInterna_Hz"
+    };
+
+    const box = document.getElementById("links");
+    Object.entries(LINKS).forEach(([name, url]) => {
+      const link = document.createElement("a");
+      link.textContent = name;
+      link.href = url;
+      link.target = "_blank";
+      link.rel = "noopener";
+      box.appendChild(link);
+    });
+
+    let timer = null;
+    const orb = document.getElementById("orb");
+    const msg = document.getElementById("msg");
+    const go = document.getElementById("go");
+
+    go.addEventListener("click", () => {
+      if (timer) {
+        clearInterval(timer);
+        timer = null;
+        orb.classList.remove("in");
+        msg.textContent = "";
+        go.textContent = "Empezar";
+        return;
+      }
+
+      let inhale = true;
+      const step = () => {
+        inhale = !inhale;
+        orb.classList.toggle("in", inhale);
+        msg.textContent = inhale ? "Inhala" : "Suelta";
+      };
+      step();
+      timer = setInterval(step, 4000);
+      go.textContent = "Parar";
+    });
+  </script>
+</body>
+</html>
